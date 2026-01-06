@@ -1,14 +1,13 @@
 package bank
 
 import (
-	"errors"
+	"learngo/projects/bank/fileops"
 	"fmt"
-	"os"
-	"strconv"
+	
 )
 const accountfile string = "balance.txt"
 func Bank() {
-	accountBalance, err := Readingfromfile()
+	accountBalance, err := fileops.Readingfromfile(accountfile)
 	if err !=nil{
 		fmt.Println("Error occured ")
 		fmt.Println(err)
@@ -17,23 +16,7 @@ func Bank() {
 	}
 	BankFunction(accountBalance)
 }
-func Readingfromfile()(float64,error){
-	data , err := os.ReadFile(accountfile)
-	if err !=nil {
-		return 1000 ,errors.New("Could not read file ")
-	}
-	balanceText := string(data)
-	balance, err := strconv.ParseFloat(balanceText,64)
-	if err!= nil{
-		return 1000,errors.New("Cant convert it to Float")
-	}
-	return balance ,err
 
-}
-func Writingtoafile(balance float64){
-	balanceText := fmt.Sprint(balance)
-	os.WriteFile(accountfile,[]byte(balanceText),0644)
-}
 
 func BankFunction(accountBalance float64) {
 	fmt.Println("Welcome to Bank ABC")
@@ -60,7 +43,7 @@ func BankFunction(accountBalance float64) {
 
 			accountBalance = accountBalance - withdraw
 			fmt.Printf(" Remaining balance: ₹%.2f\n", accountBalance)
-			Writingtoafile(float64(accountBalance))
+			fileops.Writingtoafile(float64(accountBalance),accountfile)
 		case 3:
 			fmt.Print("Enter amount to deposit: ")
 			var deposit float64
@@ -68,7 +51,7 @@ func BankFunction(accountBalance float64) {
 
 			accountBalance = accountBalance + deposit
 			fmt.Printf(" Updated balance: ₹%.2f\n", accountBalance)
-			Writingtoafile(float64(accountBalance))
+			fileops.Writingtoafile(float64(accountBalance),accountfile)
 
 
 		case 4:

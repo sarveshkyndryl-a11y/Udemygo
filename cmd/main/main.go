@@ -5,13 +5,16 @@ import (
 	// "math"
 	"learngo/projects/bank"
 	"learngo/projects/investment"
+	// "learngo/projects/pointers"
+	"learngo/projects/structs"
 )
 
 func main() {
 	
 	// investmentdetails()
-	bankdetails()
-	
+	// bankdetails()
+	// pointers.Pointers()
+	structs.Structsproject()
 	
 }
 
