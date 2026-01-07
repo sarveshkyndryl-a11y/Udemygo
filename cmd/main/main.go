@@ -6,7 +6,8 @@ import (
 	"learngo/projects/bank"
 	"learngo/projects/investment"
 	// "learngo/projects/pointers"
-	"learngo/projects/structs"
+	// "learngo/projects/structs"
+	"learngo/projects/notetakingapp"
 )
 
 func main() {
@@ -14,7 +15,8 @@ func main() {
 	// investmentdetails()
 	// bankdetails()
 	// pointers.Pointers()
-	structs.Structsproject()
+	// structs.Structsproject()
+	notetakingapp.Notes()
 	
 }
 
